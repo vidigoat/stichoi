@@ -1,0 +1,39 @@
+{
+ "title": "PHerc. Paris. 4: clearer ink",
+ "what": "The Herculaneum scroll PHerc. Paris. 4, unrolled from X-ray scans. Each surface is shown twice: the organisers' public ink picture, and ours.",
+ "measured": "On nine published columns a letter reader gets 65% of the letters right in our pictures, 56% in the organisers'. On human ink labels false ink falls from 7.9% to 5.2%.",
+ "caveat": "The gain varies by place. Some letters gain, some stay the same, and some get worse. The pictures show where models see ink; they are not photographs. No new text is claimed.",
+ "before_name": "organisers' public picture",
+ "after_name": "ours",
+ "licence": "Pictures: CC BY-NC 4.0, Vesuvius Challenge. Code of this page: MIT.",
+ "links": [
+  {
+   "text": "Code, tests and downloads",
+   "url": "https://github.com/vidigoat/stichoi"
+  },
+  {
+   "text": "Vesuvius Challenge data",
+   "url": "https://scrollprize.org/data"
+  }
+ ],
+ "um_per_px": 19.2,
+ "before_url": "",
+ "after_url": "",
+ "surfaces": {},
+ "places": [
+  {
+   "surface": "20231016151002",
+   "x": 3600,
+   "y": 1250,
+   "zoom": 0.33,
+   "caption": "Column -1: 41 letters read before, 54 after (of 73)"
+  },
+  {
+   "surface": "20231016151002",
+   "x": 5600,
+   "y": 1500,
+   "zoom": 0.6,
+   "caption": "Blank margin: specks fade"
+  }
+ ]
+}

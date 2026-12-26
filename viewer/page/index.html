@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" href="data:,">
+<style>{{CSS}}</style>
+</head>
+<body>
+<div id="app">
+  <section class="intro">
+    <h1 id="title"></h1>
+    <p id="what"></p>
+    <p id="measured" class="measured"></p>
+    <p id="caveat"></p>
+  </section>
+
+  <div class="bar" role="toolbar" aria-label="Viewer controls">
+    <div class="seg" role="group" aria-label="How to compare">
+      <button type="button" data-mode="divider">Divider</button>
+      <button type="button" data-mode="side">Side by side</button>
+      <button type="button" data-mode="one">One at a time</button>
+    </div>
+    <div id="more">
+    <div class="seg" role="group" aria-label="Zoom">
+      <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="fit">Whole surface</button>
+      <button type="button" id="zin" aria-label="Zoom in">+</button>
+    </div>
+    <label class="check"><input type="checkbox" id="light"> Light ink on dark</label>
+    <label class="range" title="Applied equally to both pictures">Contrast <input type="range" id="gain" min="1" max="4" step="0.1" value="1"></label>
+    <button type="button" id="copy" class="plain">Copy link to this view</button>
+    </div>
+  </div>
+
+  <main id="stage" tabindex="0" role="application" aria-label="Picture viewer. Arrow keys move, plus and minus zoom, hold B for the before picture, hold A for the after picture.">
+    <canvas id="canvas"></canvas>
+    <div id="tagL" class="tag left"></div>
+    <div id="tagR" class="tag right"></div>
+    <div id="divider" role="slider" tabindex="0" aria-label="Divider between before and after" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    <div id="split" hidden></div>
+    <div id="ghost" hidden></div>
+    <div id="mark" hidden></div>
+    <button type="button" id="hold" hidden></button>
+    <div id="scale"><i></i><span></span></div>
+    <div id="pos"></div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </main>
+
+  <nav id="strip" aria-label="Surfaces in winding order"></nav>
+
+  <section class="notes">
+    <div id="placesBox">
+      <h2>Every place we tested</h2>
+      <p class="hint">Not a choice of the best ones. Those that got worse are here too.</p>
+      <ol id="places"></ol>
+    </div>
+    <div id="surface">
+      <h2 id="sTitle"></h2>
+      <p id="sNote"></p>
+      <dl id="sNumbers"></dl>
+      <p id="sFiles"></p>
+    </div>
+    <details>
+      <summary>Keys and gestures</summary>
+      <dl class="keys">
+        <dt>drag, arrows</dt><dd>move</dd>
+        <dt>wheel, pinch, + &minus;</dt><dd>zoom</dd>
+        <dt>hold B</dt><dd>all before</dd>
+        <dt>hold A</dt><dd>all after</dd>
+        <dt>1 2 3</dt><dd>divider, side by side, one at a time</dd>
+        <dt>, .</dt><dd>move the divider</dd>
+        <dt>N P</dt><dd>next, previous place</dd>
+        <dt>[ ]</dt><dd>previous, next surface</dd>
+        <dt>0</dt><dd>whole surface</dd>
+        <dt>I</dt><dd>swap light and dark</dd>
+        <dt>shift + click</dt><dd>put a mark, kept in the link</dd>
+        <dt>C</dt><dd>copy link</dd>
+      </dl>
+    </details>
+    <p id="licence" class="licence"></p>
+  </section>
+</div>
+<noscript>This viewer needs JavaScript. The pictures are in the tiles folder next to this page.</noscript>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>
