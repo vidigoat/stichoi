@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>PHerc. Paris. 4: clearer ink</title>
+<meta name="description" content="The Herculaneum scroll PHerc. Paris. 4, unrolled from X-ray scans by the Vesuvius Challenge in 2026: 28 surfaces, windings 10 to 129. Each is shown twice: the organisers&#x27; public ink picture, and ours.">
+<link rel="icon" href="data:,">
+<style>:root{
+  --bg:#f3f4f4; --fg:#1b1f21; --dim:#586064; --line:#cbd0d2; --on:#1d2427; --onfg:#fff;
+  --stage:#b9bfc1; --chip:rgba(250,251,251,.93); --focus:#0b63a5; --link:#0b558c;
+  font:15px/1.45 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"Source Sans 3","Noto Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17191a; --fg:#e4e7e8; --dim:#a0a8ab; --line:#3a4043; --on:#e4e7e8; --onfg:#17191a;
+  --stage:#2a2e30; --chip:rgba(23,25,26,.92); --focus:#74b9ef; --link:#8cc4ee;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
+[hidden]{display:none!important}
+h1{font-size:21px;line-height:1.2;font-weight:600;margin:0 0 10px;text-wrap:pretty}
+h2{font-size:15px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 9px}
+p:empty,dl:empty{display:none}
+a{color:var(--link);text-underline-offset:2px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+#app{display:grid;height:100vh;height:100dvh;grid-template:"intro bar" auto "intro stage" minmax(0,1fr) "intro strip" auto / 312px minmax(0,1fr)}
+/* on wide screens both text blocks share the left column */
+.side{grid-area:intro;overflow:auto;border-right:1px solid var(--line);padding:18px 18px 14px;scrollbar-width:thin}
+.intro{padding-bottom:6px}
+#what,#caveat{color:var(--dim)}
+.measured{font-weight:500}
+.notes>*{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#places{list-style:none;margin:0 -8px;padding:0}
+#places button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 8px;cursor:pointer;line-height:1.35;border-left:3px solid transparent}
+#places button:hover{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+#places button[aria-current=true]{border-left-color:var(--fg);background:color-mix(in srgb,var(--fg) 7%,transparent)}
+#places small{display:block;color:var(--dim);font-size:13px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0 0 9px;font-variant-numeric:tabular-nums}
+dt{color:var(--dim)} dd{margin:0}
+#sNumbers{grid-template-columns:1fr auto} #sNumbers dd{text-align:right}
+#sNote{color:var(--dim)}
+#sFiles a{margin-right:14px;white-space:nowrap}
+summary{cursor:pointer}
+.keys{margin-top:8px;font-size:14px}
+.licence{color:var(--dim);font-size:13px}
+
+.bar{grid-area:bar;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+#more{display:contents}
+.seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:none;padding:5px 11px;min-height:32px;cursor:pointer;border-left:1px solid var(--line);white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--onfg)}
+.seg button:focus-visible{outline-offset:-3px}
+.check,.range{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.range input{width:92px}
+input{accent-color:var(--on)}
+.plain{margin-left:auto;border:1px solid var(--line);border-radius:4px;background:none;padding:5px 11px;min-height:34px;cursor:pointer;white-space:nowrap}
+.plain:hover{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+
+#stage{grid-area:stage;position:relative;overflow:hidden;background:var(--stage);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#stage:focus-visible{outline-offset:-3px}
+#stage.drag{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag,#scale,#pos,#msg{position:absolute;background:var(--chip);padding:4px 9px;font-size:14px;line-height:1.35;pointer-events:none;white-space:nowrap}
+.tag{top:0}.tag.left{left:0}.tag.right{right:0;text-align:right}
+.tag b{font-weight:600}.tag span{color:var(--dim)}
+#divider{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;outline:0}
+#divider::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
+#divider span{position:absolute;left:50%;top:50%;width:30px;height:44px;margin:-22px 0 0 -15px;background:#111;border:1px solid rgba(255,255,255,.8);border-radius:4px}
+#divider span::before,#divider span::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-4px;border:solid #fff;border-width:0 0 2px 2px}
+#divider span::before{left:7px;transform:rotate(45deg)}
+#divider span::after{right:7px;transform:rotate(225deg)}
+#divider:focus-visible span{outline:2px solid var(--focus);outline-offset:2px}
+#split{position:absolute;background:var(--bg);pointer-events:none}
+#ghost{position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;pointer-events:none;
+  background:linear-gradient(#c22 0 0) 50%/1px 100% no-repeat,linear-gradient(#c22 0 0) 50%/100% 1px no-repeat}
+#mark{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid #c22;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.7);pointer-events:none}
+#hold{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:0;border-radius:4px;background:#111;color:#fff;padding:9px 16px;cursor:pointer;touch-action:none;white-space:nowrap}
+#scale{left:0;bottom:0;font-variant-numeric:tabular-nums}
+#scale i{display:block;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px;margin:3px 0 2px}
+#pos{right:0;bottom:0;font-variant-numeric:tabular-nums}
+#pos:empty,#msg:empty{display:none}
+#msg{left:50%;top:44px;transform:translateX(-50%)}
+
+#strip{grid-area:strip;display:flex;gap:4px;overflow-x:auto;padding:8px 12px 6px;border-top:1px solid var(--line);scrollbar-width:thin}
+#strip button{flex:none;border:0;background:none;padding:0 0 3px;cursor:pointer;text-align:left;font-size:13px;color:var(--dim);border-bottom:3px solid transparent;font-variant-numeric:tabular-nums}
+#strip button:hover{color:var(--fg)}
+#strip button[aria-current=true]{color:var(--fg);border-bottom-color:var(--fg)}
+#strip button:focus-visible{outline-offset:-2px}
+#strip .im{display:block;position:relative;height:58px;overflow:hidden;background:var(--stage)}
+#strip img{display:block;height:58px;width:100%;filter:invert(1) sepia(.35)}
+body.light #strip img{filter:none}
+#strip .im i{position:absolute;border:2px solid #c22;box-shadow:0 0 0 1px rgba(255,255,255,.6);min-width:7px;min-height:7px;pointer-events:none}
+#strip span.t{display:block;padding:2px 2px 0;white-space:nowrap}
+
+@media (max-width:1000px){
+  #app{display:block;height:auto}
+  .side{display:contents}
+  .intro{padding:14px 14px 4px}
+  .intro h1{font-size:19px;margin-bottom:6px}
+  .bar{padding:8px 10px;gap:8px;border-top:1px solid var(--line)}
+  .seg button{min-height:40px;padding:6px 10px}
+  .plain{min-height:40px;margin-left:0}
+  .bar .seg{flex:1}.bar .seg button{flex:1}
+  #more{display:flex;flex-wrap:wrap;align-items:center;padding:8px 14px;gap:10px 16px}
+  .notes>:first-child{border-top:0;padding-top:0}
+  #stage{height:66vh;height:66svh}
+  .notes{padding:2px 14px 24px}
+  #places button{padding:10px 8px}
+  .tag{font-size:13px}
+  .tag span{display:none}
+}
+@media (max-width:1000px) and (orientation:landscape){#stage{height:82vh;height:82svh}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="intro">
+    <h1 id="title"></h1>
+    <p id="what"></p>
+    <p id="measured" class="measured"></p>
+    <p id="caveat"></p>
+  </section>
+
+  <div class="bar" role="toolbar" aria-label="Viewer controls">
+    <div class="seg" role="group" aria-label="How to compare">
+      <button type="button" data-mode="divider">Divider</button>
+      <button type="button" data-mode="side">Side by side</button>
+      <button type="button" data-mode="one">One at a time</button>
+    </div>
+    <div id="more">
+    <div class="seg" role="group" aria-label="Zoom">
+      <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="fit">Whole surface</button>
+      <button type="button" id="zin" aria-label="Zoom in">+</button>
+    </div>
+    <label class="check"><input type="checkbox" id="light"> Light ink on dark</label>
+    <label class="range" title="Applied equally to both pictures">Contrast <input type="range" id="gain" min="1" max="4" step="0.1" value="1"></label>
+    <button type="button" id="copy" class="plain">Copy link to this view</button>
+    </div>
+  </div>
+
+  <main id="stage" tabindex="0" role="application" aria-label="Picture viewer. Arrow keys move, plus and minus zoom, hold B for the before picture, hold A for the after picture.">
+    <canvas id="canvas"></canvas>
+    <div id="tagL" class="tag left"></div>
+    <div id="tagR" class="tag right"></div>
+    <div id="divider" role="slider" tabindex="0" aria-label="Divider between before and after" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+    <div id="split" hidden></div>
+    <div id="ghost" hidden></div>
+    <div id="mark" hidden></div>
+    <button type="button" id="hold" hidden></button>
+    <div id="scale"><i></i><span></span></div>
+    <div id="pos"></div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </main>
+
+  <nav id="strip" aria-label="Surfaces in winding order"></nav>
+
+  <section class="notes">
+    <div id="placesBox">
+      <h2>Every place we tested</h2>
+      <p class="hint">Not a choice of the best ones. Those that got worse are here too.</p>
+      <ol id="places"></ol>
+    </div>
+    <div id="surface">
+      <h2 id="sTitle"></h2>
+      <p id="sNote"></p>
+      <dl id="sNumbers"></dl>
+      <p id="sFiles"></p>
+    </div>
+    <details>
+      <summary>Keys and gestures</summary>
+      <dl class="keys">
+        <dt>drag, arrows</dt><dd>move</dd>
+        <dt>wheel, pinch, + &minus;</dt><dd>zoom</dd>
+        <dt>hold B</dt><dd>all before</dd>
+        <dt>hold A</dt><dd>all after</dd>
+        <dt>1 2 3</dt><dd>divider, side by side, one at a time</dd>
+        <dt>, .</dt><dd>move the divider</dd>
+        <dt>N P</dt><dd>next, previous place</dd>
+        <dt>[ ]</dt><dd>previous, next surface</dd>
+        <dt>0</dt><dd>whole surface</dd>
+        <dt>I</dt><dd>swap light and dark</dd>
+        <dt>shift + click</dt><dd>put a mark, kept in the link</dd>
+        <dt>C</dt><dd>copy link</dd>
+      </dl>
+    </details>
+    <p id="licence" class="licence"></p>
+  </section>
+</div>
+<noscript>This viewer needs JavaScript. The pictures are in the tiles folder next to this page.</noscript>
+<script id="data" type="application/json">{"title":"PHerc. Paris. 4: clearer ink","what":"The Herculaneum scroll PHerc. Paris. 4, unrolled from X-ray scans by the Vesuvius Challenge in 2026: 28 surfaces, windings 10 to 129. Each is shown twice: the organisers' public ink picture, and ours.","measured":"On eight published columns of these pictures a letter reader gets 67% of the letters right in ours, 57% in the organisers'. Deep inside, 35.6% of the letters are confirmed by a second, finer scan, against 28.5%. On human ink labels the share of blank papyrus marked as ink falls from 7.9% to 5.2%.","caveat":"The gain varies by place. Some letters gain, some stay the same, and some get worse. The pictures show where models see ink; they are not photographs. No new text is claimed.","licence":"Pictures: CC BY-NC 4.0, Vesuvius Challenge. Code of this page: MIT.","start":2,"links":[{"text":"Code, tests and downloads","url":"https://github.com/vidigoat/stichoi"},{"text":"Vesuvius Challenge data","url":"https://scrollprize.org/data"}],"places":[{"surface":"20260701183124-w010-027","x":12855,"y":1065,"zoom":0.35,"caption":"Column -1: 60% of letters right before, 67% now (better)"},{"surface":"20260701183124-w010-027","x":8747,"y":3170,"zoom":0.35,"caption":"Column -2: 68% of letters right before, 73% now (better)"},{"surface":"20260701183124-w010-027","x":5031,"y":2215,"zoom":0.35,"caption":"Column -3: 49% of letters right before, 63% now (better)"},{"surface":"20260701183125-w028-037","x":18328,"y":2821,"zoom":0.35,"caption":"Column -5: 56% of letters right before, 65% now (better)"},{"surface":"20260701183126-w038-045","x":20800,"y":2600,"zoom":0.35,"caption":"Column -10: 51% of letters right before, 67% now (better)"},{"surface":"20260701183126-w038-045","x":16816,"y":3347,"zoom":0.35,"caption":"Column -11: 56% of letters right before, 62% now (better)"},{"surface":"20260701183126-w038-045","x":9283,"y":1810,"zoom":0.35,"caption":"Column -13: 58% of letters right before, 65% now (better)"},{"surface":"20260701183126-w038-045","x":5339,"y":1847,"zoom":0.35,"caption":"Column -14: 63% of letters right before, 72% now (better)"},{"surface":"20260701183127-w046-052","x":15881,"y":3753,"zoom":0.5,"caption":"Deep, 34% of letters confirmed before, 30% now (worse)"},{"surface":"20260701183128-w053-058","x":9938,"y":3631,"zoom":0.5,"caption":"Deep, 39% of letters confirmed before, 52% now (better)"},{"surface":"20260701183129-w059-063","x":15390,"y":3646,"zoom":0.5,"caption":"Deep, 36% of letters confirmed before, 43% now (better)"},{"surface":"20260701183130-w064-068","x":11606,"y":3591,"zoom":0.5,"caption":"Deep, 38% of letters confirmed before, 41% now (better)"},{"surface":"20260701183131-w069-072","x":12638,"y":3590,"zoom":0.5,"caption":"Deep, 13% of letters confirmed before, 29% now (better)"},{"surface":"20260701183132-w073-076","x":2721,"y":4473,"zoom":0.5,"caption":"Deep, 19% of letters confirmed before, 24% now (better)"},{"surface":"20260701183133-w077-080","x":2870,"y":4214,"zoom":0.5,"caption":"Deep, 20% of letters confirmed before, 25% now (better)"},{"surface":"20260701183134-w081-084","x":20380,"y":4167,"zoom":0.5,"caption":"Deep, 14% of letters confirmed before, 34% now (better)"},{"surface":"20260701183135-w085-088","x":15974,"y":4143,"zoom":0.5,"caption":"Deep, 19% of letters confirmed before, 26% now (better)"},{"surface":"20260701183136-w089-091","x":9503,"y":3875,"zoom":0.5,"caption":"Deep, 44% of letters confirmed before, 49% now (better)"},{"surface":"20260701183137-w092-094","x":17230,"y":3843,"zoom":0.5,"caption":"Deep, 17% of letters confirmed before, 11% now (worse)"},{"surface":"20260701183144-w113-115","x":2924,"y":3928,"zoom":0.5,"caption":"Deep, 16% of letters confirmed before, 31% now (better)"},{"surface":"20260701183145-w116-117","x":4294,"y":3912,"zoom":0.5,"caption":"Deep, 28% of letters confirmed before, 38% now (better)"},{"surface":"20260701183146-w118-119","x":4429,"y":3919,"zoom":0.5,"caption":"Deep, 19% of letters confirmed before, 42% now (better)"},{"surface":"20260701183147-w120-121","x":3760,"y":4056,"zoom":0.5,"caption":"Deep, 34% of letters confirmed before, 33% now (worse)"},{"surface":"20260701183148-w122-123","x":12740,"y":4129,"zoom":0.5,"caption":"Deep, 41% of letters confirmed before, 51% now (better)"}],"before_name":"organisers' public picture","after_name":"ours","um_per_px":19.2,"tile":512,"ext":"jpg","surfaces":[{"w":21250,"h":8720,"have":["111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":10625,"h":4360,"nc":21,"nr":9},{"w":5313,"h":2180,"nc":11,"nr":5},{"w":2657,"h":1090,"nc":6,"nr":3},{"w":1329,"h":545,"nc":3,"nr":2},{"w":665,"h":273,"nc":2,"nr":1},{"w":333,"h":137,"nc":1,"nr":1}],"id":"20260701183124-w010-027","title":"Windings 10–27","short":"w10–27","note":"","numbers":[["Papyrus area","650 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183124-w010-027/ink-detection/downsampled/PHercParis4-20260701183124-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183124-w010-027.jpg"},{"w":21830,"h":8950,"have":["111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":10915,"h":4475,"nc":22,"nr":9},{"w":5458,"h":2238,"nc":11,"nr":5},{"w":2729,"h":1119,"nc":6,"nr":3},{"w":1365,"h":560,"nc":3,"nr":2},{"w":683,"h":280,"nc":2,"nr":1},{"w":342,"h":140,"nc":1,"nr":1}],"id":"20260701183125-w028-037","title":"Windings 28–37","short":"w28–37","note":"","numbers":[["Papyrus area","676 cm²"],["Our models taught here","both"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183125-w028-037/ink-detection/downsampled/PHercParis4-20260701183125-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183125-w028-037.jpg"},{"w":22990,"h":9360,"have":["11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000000000001101111011","111111111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":11495,"h":4680,"nc":23,"nr":10},{"w":5748,"h":2340,"nc":12,"nr":5},{"w":2874,"h":1170,"nc":6,"nr":3},{"w":1437,"h":585,"nc":3,"nr":2},{"w":719,"h":293,"nc":2,"nr":1},{"w":360,"h":147,"nc":1,"nr":1}],"id":"20260701183126-w038-045","title":"Windings 38–45","short":"w38–45","note":"","numbers":[["Papyrus area","713 cm²"],["Our models taught here","both"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183126-w038-045/ink-detection/downsampled/PHercParis4-20260701183126-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183126-w038-045.jpg"},{"w":24350,"h":9370,"have":["111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100100000000000000011011","111111111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":12175,"h":4685,"nc":24,"nr":10},{"w":6088,"h":2343,"nc":12,"nr":5},{"w":3044,"h":1172,"nc":6,"nr":3},{"w":1522,"h":586,"nc":3,"nr":2},{"w":761,"h":293,"nc":2,"nr":1},{"w":381,"h":147,"nc":1,"nr":1}],"id":"20260701183127-w046-052","title":"Windings 46–52","short":"w46–52","note":"","numbers":[["Papyrus area","754 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183127-w046-052/ink-detection/downsampled/PHercParis4-20260701183127-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183127-w046-052.jpg"},{"w":23110,"h":9150,"have":["111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","111111111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":11555,"h":4575,"nc":23,"nr":9},{"w":5778,"h":2288,"nc":12,"nr":5},{"w":2889,"h":1144,"nc":6,"nr":3},{"w":1445,"h":572,"nc":3,"nr":2},{"w":723,"h":286,"nc":2,"nr":1},{"w":362,"h":143,"nc":1,"nr":1}],"id":"20260701183128-w053-058","title":"Windings 53–58","short":"w53–58","note":"","numbers":[["Papyrus area","719 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183128-w053-058/ink-detection/downsampled/PHercParis4-20260701183128-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183128-w053-058.jpg"},{"w":22000,"h":9230,"have":["1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110000000000000000000000","1111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":11000,"h":4615,"nc":22,"nr":10},{"w":5500,"h":2308,"nc":11,"nr":5},{"w":2750,"h":1154,"nc":6,"nr":3},{"w":1375,"h":577,"nc":3,"nr":2},{"w":688,"h":289,"nc":2,"nr":1},{"w":344,"h":145,"nc":1,"nr":1}],"id":"20260701183129-w059-063","title":"Windings 59–63","short":"w59–63","note":"","numbers":[["Papyrus area","682 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183129-w059-063/ink-detection/downsampled/PHercParis4-20260701183129-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183129-w059-063.jpg"},{"w":24030,"h":9250,"have":["111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000000000000000000000110","111111111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":12015,"h":4625,"nc":24,"nr":10},{"w":6008,"h":2313,"nc":12,"nr":5},{"w":3004,"h":1157,"nc":6,"nr":3},{"w":1502,"h":579,"nc":3,"nr":2},{"w":751,"h":290,"nc":2,"nr":1},{"w":376,"h":145,"nc":1,"nr":1}],"id":"20260701183130-w064-068","title":"Windings 64–68","short":"w64–68","note":"","numbers":[["Papyrus area","741 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183130-w064-068/ink-detection/downsampled/PHercParis4-20260701183130-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183130-w064-068.jpg"},{"w":20630,"h":9210,"have":["111111111111111111110111111111111111111110111111111111111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110","1111111111011111111111111111111111111111111111111111110","111111111111111110","111111","11","1"],"levels":[{"w":10315,"h":4605,"nc":21,"nr":9},{"w":5158,"h":2303,"nc":11,"nr":5},{"w":2579,"h":1152,"nc":6,"nr":3},{"w":1290,"h":576,"nc":3,"nr":2},{"w":645,"h":288,"nc":2,"nr":1},{"w":323,"h":144,"nc":1,"nr":1}],"id":"20260701183131-w069-072","title":"Windings 69–72","short":"w69–72","note":"","numbers":[["Papyrus area","633 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183131-w069-072/ink-detection/downsampled/PHercParis4-20260701183131-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183131-w069-072.jpg"},{"w":21760,"h":10030,"have":["0011100111000110001100111111111111111111111011111111111111111111101111111111111111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110","1111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":10880,"h":5015,"nc":22,"nr":10},{"w":5440,"h":2508,"nc":11,"nr":5},{"w":2720,"h":1254,"nc":6,"nr":3},{"w":1360,"h":627,"nc":3,"nr":2},{"w":680,"h":314,"nc":2,"nr":1},{"w":340,"h":157,"nc":1,"nr":1}],"id":"20260701183132-w073-076","title":"Windings 73–76","short":"w73–76","note":"","numbers":[["Papyrus area","666 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183132-w073-076/ink-detection/downsampled/PHercParis4-20260701183132-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183132-w073-076.jpg"},{"w":23070,"h":9810,"have":["00111001111001110011100111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","111111111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":11535,"h":4905,"nc":23,"nr":10},{"w":5768,"h":2453,"nc":12,"nr":5},{"w":2884,"h":1227,"nc":6,"nr":3},{"w":1442,"h":614,"nc":3,"nr":2},{"w":721,"h":307,"nc":2,"nr":1},{"w":361,"h":154,"nc":1,"nr":1}],"id":"20260701183133-w077-080","title":"Windings 77–80","short":"w77–80","note":"","numbers":[["Papyrus area","704 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183133-w077-080/ink-detection/downsampled/PHercParis4-20260701183133-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183133-w077-080.jpg"},{"w":24380,"h":9840,"have":["001110001110001110011110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","111111111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":12190,"h":4920,"nc":24,"nr":10},{"w":6095,"h":2460,"nc":12,"nr":5},{"w":3048,"h":1230,"nc":6,"nr":3},{"w":1524,"h":615,"nc":3,"nr":2},{"w":762,"h":308,"nc":2,"nr":1},{"w":381,"h":154,"nc":1,"nr":1}],"id":"20260701183134-w081-084","title":"Windings 81–84","short":"w81–84","note":"","numbers":[["Papyrus area","743 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183134-w081-084/ink-detection/downsampled/PHercParis4-20260701183134-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183134-w081-084.jpg"},{"w":25580,"h":9830,"have":["0011110011110011110011110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","11111111111111111111111111111111111111111111111111111111111111111","111111111111111111111","11111111","11","1"],"levels":[{"w":12790,"h":4915,"nc":25,"nr":10},{"w":6395,"h":2458,"nc":13,"nr":5},{"w":3198,"h":1229,"nc":7,"nr":3},{"w":1599,"h":615,"nc":4,"nr":2},{"w":800,"h":308,"nc":2,"nr":1},{"w":400,"h":154,"nc":1,"nr":1}],"id":"20260701183135-w085-088","title":"Windings 85–88","short":"w85–88","note":"","numbers":[["Papyrus area","776 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183135-w085-088/ink-detection/downsampled/PHercParis4-20260701183135-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183135-w085-088.jpg"},{"w":20380,"h":9610,"have":["01111101111100111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","11111111111111111111111111111111111111111111111111","111111111111111","111111","11","1"],"levels":[{"w":10190,"h":4805,"nc":20,"nr":10},{"w":5095,"h":2403,"nc":10,"nr":5},{"w":2548,"h":1202,"nc":5,"nr":3},{"w":1274,"h":601,"nc":3,"nr":2},{"w":637,"h":301,"nc":2,"nr":1},{"w":319,"h":151,"nc":1,"nr":1}],"id":"20260701183136-w089-091","title":"Windings 89–91","short":"w89–91","note":"","numbers":[["Papyrus area","606 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183136-w089-091/ink-detection/downsampled/PHercParis4-20260701183136-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183136-w089-091.jpg"},{"w":21070,"h":9530,"have":["011111001111101111100111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":10535,"h":4765,"nc":21,"nr":10},{"w":5268,"h":2383,"nc":11,"nr":5},{"w":2634,"h":1192,"nc":6,"nr":3},{"w":1317,"h":596,"nc":3,"nr":2},{"w":659,"h":298,"nc":2,"nr":1},{"w":330,"h":149,"nc":1,"nr":1}],"id":"20260701183137-w092-094","title":"Windings 92–94","short":"w92–94","note":"","numbers":[["Papyrus area","622 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183137-w092-094/ink-detection/downsampled/PHercParis4-20260701183137-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183137-w092-094.jpg"},{"w":21640,"h":9680,"have":["0111110001111000111100111111111111111111111011111111111111111111101111111111111111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111111111110","1111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":10820,"h":4840,"nc":22,"nr":10},{"w":5410,"h":2420,"nc":11,"nr":5},{"w":2705,"h":1210,"nc":6,"nr":3},{"w":1353,"h":605,"nc":3,"nr":2},{"w":677,"h":303,"nc":2,"nr":1},{"w":339,"h":152,"nc":1,"nr":1}],"id":"20260701183138-w095-097","title":"Windings 95–97","short":"w95–97","note":"","numbers":[["Papyrus area","631 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183138-w095-097/ink-detection/downsampled/PHercParis4-20260701183138-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183138-w095-097.jpg"},{"w":22090,"h":9660,"have":["0111110001111000111100111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","1111111111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":11045,"h":4830,"nc":22,"nr":10},{"w":5523,"h":2415,"nc":11,"nr":5},{"w":2762,"h":1208,"nc":6,"nr":3},{"w":1381,"h":604,"nc":3,"nr":2},{"w":691,"h":302,"nc":2,"nr":1},{"w":346,"h":151,"nc":1,"nr":1}],"id":"20260701183139-w098-100","title":"Windings 98–100","short":"w98–100","note":"","numbers":[["Papyrus area","626 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183139-w098-100/ink-detection/downsampled/PHercParis4-20260701183139-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183139-w098-100.jpg"},{"w":22550,"h":9790,"have":["00111100001110000111000111111111111110111111001111111111111111111111011111111111111111111110111111111111111111111101111111111111111111111011111111111111111111110111111111111111111111111111111111111111111111011111111111111111111110","111111111110111111111110111111111110111111111111111111111110","111111111111111111","111111","11","1"],"levels":[{"w":11275,"h":4895,"nc":23,"nr":10},{"w":5638,"h":2448,"nc":12,"nr":5},{"w":2819,"h":1224,"nc":6,"nr":3},{"w":1410,"h":612,"nc":3,"nr":2},{"w":705,"h":306,"nc":2,"nr":1},{"w":353,"h":153,"nc":1,"nr":1}],"id":"20260701183140-w101-103","title":"Windings 101–103","short":"w101–103","note":"","numbers":[["Papyrus area","617 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183140-w101-103/ink-detection/downsampled/PHercParis4-20260701183140-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183140-w101-103.jpg"},{"w":22810,"h":9540,"have":["01111100011111000111100011111101111110111111001111111111111111111111011111111111111111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110","111111111110111111111110111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":11405,"h":4770,"nc":23,"nr":10},{"w":5703,"h":2385,"nc":12,"nr":5},{"w":2852,"h":1193,"nc":6,"nr":3},{"w":1426,"h":597,"nc":3,"nr":2},{"w":713,"h":299,"nc":2,"nr":1},{"w":357,"h":150,"nc":1,"nr":1}],"id":"20260701183141-w104-106","title":"Windings 104–106","short":"w104–106","note":"","numbers":[["Papyrus area","616 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183141-w104-106/ink-detection/downsampled/PHercParis4-20260701183141-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183141-w104-106.jpg"},{"w":23310,"h":9490,"have":["00111110001111000111100011111101111110111111101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","111111111110111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":11655,"h":4745,"nc":23,"nr":10},{"w":5828,"h":2373,"nc":12,"nr":5},{"w":2914,"h":1187,"nc":6,"nr":3},{"w":1457,"h":594,"nc":3,"nr":2},{"w":729,"h":297,"nc":2,"nr":1},{"w":365,"h":149,"nc":1,"nr":1}],"id":"20260701183142-w107-109","title":"Windings 107–109","short":"w107–109","note":"","numbers":[["Papyrus area","623 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183142-w107-109/ink-detection/downsampled/PHercParis4-20260701183142-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183142-w107-109.jpg"},{"w":23790,"h":9400,"have":["001111100011110001111000011111101111111011111100111111111111111111111110111111111111111111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110001111111111111111110","111111111110111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":11895,"h":4700,"nc":24,"nr":10},{"w":5948,"h":2350,"nc":12,"nr":5},{"w":2974,"h":1175,"nc":6,"nr":3},{"w":1487,"h":588,"nc":3,"nr":2},{"w":744,"h":294,"nc":2,"nr":1},{"w":372,"h":147,"nc":1,"nr":1}],"id":"20260701183143-w110-112","title":"Windings 110–112","short":"w110–112","note":"","numbers":[["Papyrus area","629 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183143-w110-112/ink-detection/downsampled/PHercParis4-20260701183143-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183143-w110-112.jpg"},{"w":24220,"h":9360,"have":["001111100011110001111100011111100111111011111100111111110111111111111110111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111100000011111111111100000","111111111110111111111111111111111111111111111111111111111111","111111111111111111","111111","11","1"],"levels":[{"w":12110,"h":4680,"nc":24,"nr":10},{"w":6055,"h":2340,"nc":12,"nr":5},{"w":3028,"h":1170,"nc":6,"nr":3},{"w":1514,"h":585,"nc":3,"nr":2},{"w":757,"h":293,"nc":2,"nr":1},{"w":379,"h":147,"nc":1,"nr":1}],"id":"20260701183144-w113-115","title":"Windings 113–115","short":"w113–115","note":"","numbers":[["Papyrus area","635 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183144-w113-115/ink-detection/downsampled/PHercParis4-20260701183144-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183144-w113-115.jpg"},{"w":16830,"h":9370,"have":["00111110001111000011111100111111000111111101111111011111111111111110111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000001111000000","111111110111111110111111111111111111111111111","111101111111111","111111","11","1"],"levels":[{"w":8415,"h":4685,"nc":17,"nr":10},{"w":4208,"h":2343,"nc":9,"nr":5},{"w":2104,"h":1172,"nc":5,"nr":3},{"w":1052,"h":586,"nc":3,"nr":2},{"w":526,"h":293,"nc":2,"nr":1},{"w":263,"h":147,"nc":1,"nr":1}],"id":"20260701183145-w116-117","title":"Windings 116–117","short":"w116–117","note":"","numbers":[["Papyrus area","432 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183145-w116-117/ink-detection/downsampled/PHercParis4-20260701183145-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183145-w116-117.jpg"},{"w":17100,"h":9400,"have":["00111110001111100011111100111111000111111101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111000001111000000","111111110111111111111111111111111111111111111","111111111111111","111111","11","1"],"levels":[{"w":8550,"h":4700,"nc":17,"nr":10},{"w":4275,"h":2350,"nc":9,"nr":5},{"w":2138,"h":1175,"nc":5,"nr":3},{"w":1069,"h":588,"nc":3,"nr":2},{"w":535,"h":294,"nc":2,"nr":1},{"w":268,"h":147,"nc":1,"nr":1}],"id":"20260701183146-w118-119","title":"Windings 118–119","short":"w118–119","note":"","numbers":[["Papyrus area","434 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183146-w118-119/ink-detection/downsampled/PHercParis4-20260701183146-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183146-w118-119.jpg"},{"w":17280,"h":9500,"have":["00011110000111100011111100111111000111111101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","111111110111111111111111111111111111111111111","111111111111111","111111","11","1"],"levels":[{"w":8640,"h":4750,"nc":17,"nr":10},{"w":4320,"h":2375,"nc":9,"nr":5},{"w":2160,"h":1188,"nc":5,"nr":3},{"w":1080,"h":594,"nc":3,"nr":2},{"w":540,"h":297,"nc":2,"nr":1},{"w":270,"h":149,"nc":1,"nr":1}],"id":"20260701183147-w120-121","title":"Windings 120–121","short":"w120–121","note":"","numbers":[["Papyrus area","435 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183147-w120-121/ink-detection/downsampled/PHercParis4-20260701183147-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183147-w120-121.jpg"},{"w":17170,"h":9880,"have":["00011110000111100001111100011111000111111101111111011111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111","011101110111111111111111111111111111111111111","111111111111111","111111","11","1"],"levels":[{"w":8585,"h":4940,"nc":17,"nr":10},{"w":4293,"h":2470,"nc":9,"nr":5},{"w":2147,"h":1235,"nc":5,"nr":3},{"w":1074,"h":618,"nc":3,"nr":2},{"w":537,"h":309,"nc":2,"nr":1},{"w":269,"h":155,"nc":1,"nr":1}],"id":"20260701183148-w122-123","title":"Windings 122–123","short":"w122–123","note":"","numbers":[["Papyrus area","428 cm²"],["Our models taught here","one of two"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183148-w122-123/ink-detection/downsampled/PHercParis4-20260701183148-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183148-w122-123.jpg"},{"w":17920,"h":10490,"have":["000000100000000000000111110001111100001111110011111100001111111011111110101111111011111110101111111011111111111111111111111111111111111111111111111111111111111111111111111111111111111000111111101110","011101110011111111111111111111111111111111111110111111","111111111111111","111111","11","1"],"levels":[{"w":8960,"h":5245,"nc":18,"nr":11},{"w":4480,"h":2623,"nc":9,"nr":6},{"w":2240,"h":1312,"nc":5,"nr":3},{"w":1120,"h":656,"nc":3,"nr":2},{"w":560,"h":328,"nc":2,"nr":1},{"w":280,"h":164,"nc":1,"nr":1}],"id":"20260701183149-w124-125","title":"Windings 124–125","short":"w124–125","note":"","numbers":[["Papyrus area","423 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183149-w124-125/ink-detection/downsampled/PHercParis4-20260701183149-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183149-w124-125.jpg"},{"w":19360,"h":11760,"have":["000000010000000000000000011000000011000000111110000111100000111110000111110000011111110011111110011111111011111111111111111111111111111111111111111111110111111111111111111011111111111111111101111111111111111110111111111111111111","000100011001111011100111111111111111111111111111111111111111","111111111111111","111111","11","1"],"levels":[{"w":9680,"h":5880,"nc":19,"nr":12},{"w":4840,"h":2940,"nc":10,"nr":6},{"w":2420,"h":1470,"nc":5,"nr":3},{"w":1210,"h":735,"nc":3,"nr":2},{"w":605,"h":368,"nc":2,"nr":1},{"w":303,"h":184,"nc":1,"nr":1}],"id":"20260701183150-w126-127","title":"Windings 126–127","short":"w126–127","note":"","numbers":[["Papyrus area","429 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183150-w126-127/ink-detection/downsampled/PHercParis4-20260701183150-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183150-w126-127.jpg"},{"w":17790,"h":11180,"have":["000000000000001000001101100001011100001111110001111100001111111011111110001111111011111110101111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111110","011101110011111111111111111111111111111111111111111111","111111111111111","111111","11","1"],"levels":[{"w":8895,"h":5590,"nc":18,"nr":11},{"w":4448,"h":2795,"nc":9,"nr":6},{"w":2224,"h":1398,"nc":5,"nr":3},{"w":1112,"h":699,"nc":3,"nr":2},{"w":556,"h":350,"nc":2,"nr":1},{"w":278,"h":175,"nc":1,"nr":1}],"id":"20260701183151-w128-129","title":"Windings 128–129","short":"w128–129","note":"","numbers":[["Papyrus area","400 cm²"],["Our models taught here","no"]],"before_url":"https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183151-w128-129/ink-detection/downsampled/PHercParis4-20260701183151-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg","after_url":"https://github.com/vidigoat/stichoi/raw/pictures/20260701183151-w128-129.jpg"}]}</script>
+<script>(() => {
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const stage = $('stage'), canvas = $('canvas'), ctx = canvas.getContext('2d');
+const S = D.surfaces, T = D.tile, UM = D.um_per_px;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Levels of grey, the same for both pictures: FLOOR is blank papyrus, TOP is certain ink.
+const FLOOR = 32, TOP = 240;
+const PAPER = [231, 221, 199], INK = [27, 21, 17];
+const MODES = ['divider', 'side', 'one'], MAXZ = 4;
+
+let s = null;                       // surface shown
+const v = { x: 0, y: 0, z: .1 };    // centre in picture pixels; z = screen pixels per picture pixel
+let mode = innerWidth >= 900 ? 'side' : 'divider', div = .5, light = false, gain = 1, held = null, mark = null;
+let W = 0, H = 0, dpr = 1, dirty = true, motion = null, hover = null, place = -1;
+
+// ---------- text ----------
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+$('title').textContent = D.title;
+for (const k of ['what', 'measured', 'caveat']) $(k).textContent = D[k] || '';
+{
+  const p = $('licence'); p.append(D.licence + ' ');
+  (D.links || []).forEach((l, i) => { const a = el('a', l.text); a.href = l.url; p.append(i ? ', ' : '', a); });
+  // wide screens: both text blocks live in one scrolling column; narrow: they flow around the viewer
+  const side = el('div', null, 'side'), app = $('app'), intro = app.querySelector('.intro'), notes = app.querySelector('.notes');
+  const narrow = matchMedia('(max-width:1000px)');
+  const more = $('more'), bar = more.parentNode, caveat = $('caveat');
+  const arrange = () => {
+    if (narrow.matches) { app.prepend(intro); $('strip').after(more); app.append(notes); notes.prepend(caveat); side.remove(); }
+    else { intro.append(caveat); bar.append(more); side.append(intro, notes); app.prepend(side); }
+  };
+  narrow.addEventListener('change', arrange); arrange();
+}
+const nameOf = { b: D.before_name, a: D.after_name };
+function tag(e, k) { e.replaceChildren(el('b', k === 'b' ? 'Before' : 'After'), ' ', el('span', nameOf[k])); }
+
+// ---------- tiles ----------
+// Tiles are plain images, so the page also works from file://. Both pictures use one
+// grid and one rounding rule: a pixel of one always lands exactly on the same pixel of the other.
+const cache = new Map(); let loading = 0, queue = [], failed = 0;
+const url = (k, l, r, c) => `tiles/${s.id}/${k}/${l}/${r}_${c}.${D.ext}`;
+const has = (l, r, c) => { const q = s.levels[l]; return s.have[l][r * q.nc + c] === '1'; };
+function get(k, l, r, c) { const t = cache.get(url(k, l, r, c)); if (t) t.used = performance.now(); return t && t.ok ? t.img : null; }
+function pump() {
+  while (loading < 10 && queue.length) {
+    const u = queue.shift(); if (cache.has(u)) continue;
+    const t = { img: new Image(), ok: false, used: performance.now() }; cache.set(u, t); loading++;
+    t.img.decoding = 'async'; t.img.src = u;
+    t.img.decode().then(() => { t.ok = true; dirty = true; }, () => { if (!failed++) say('Some picture tiles could not be loaded.'); })
+      .finally(() => { loading--; pump(); });
+  }
+  if (cache.size > 420 && !queue.length) {
+    const old = [...cache].filter(([, t]) => t.ok).sort((a, b) => a[1].used - b[1].used);
+    for (const [u] of old.slice(0, cache.size - 320)) cache.delete(u);
+  }
+}
+function levelFor(z) { let l = 0; while (l + 1 < s.levels.length && s.levels[l + 1].w / s.w >= z * dpr * .8) l++; return l; }
+
+// ---------- geometry ----------
+const stacked = () => W < 700 && H > W * .8;
+function panes() {
+  if (mode !== 'side' || held) return [{ x: 0, y: 0, w: W, h: H, k: null }];
+  if (stacked()) { const h = Math.floor((H - 4) / 2); return [{ x: 0, y: 0, w: W, h, k: 'b' }, { x: 0, y: H - h, w: W, h, k: 'a' }]; }
+  const w = Math.floor((W - 4) / 2); return [{ x: 0, y: 0, w, h: H, k: 'b' }, { x: W - w, y: 0, w, h: H, k: 'a' }];
+}
+const paneAt = (x, y) => { const p = panes(); return p.find(q => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h) || p[0]; };
+const toPic = (p, x, y) => [v.x + (x - p.x - p.w / 2) / v.z, v.y + (y - p.y - p.h / 2) / v.z];
+const toScr = (p, x, y) => [p.x + p.w / 2 + (x - v.x) * v.z, p.y + p.h / 2 + (y - v.y) * v.z];
+const fitZ = () => { const p = panes()[0]; return Math.min(p.w * .97 / s.w, p.h * .94 / s.h); };
+function clamp() {
+  v.z = Math.min(MAXZ, Math.max(fitZ() * .7, v.z));
+  v.x = Math.min(s.w, Math.max(0, v.x)); v.y = Math.min(s.h, Math.max(0, v.y));
+}
+
+// ---------- drawing ----------
+function drawPicture(k, p, want) {
+  const l = levelFor(v.z), q = s.levels[l], ax = s.w / q.w, ay = s.h / q.h;
+  const ox = (p.x + p.w / 2) * dpr, oy = (p.y + p.h / 2) * dpr, z = v.z * dpr;
+  const X = x => Math.round(ox + (x - v.x) * z), Y = y => Math.round(oy + (y - v.y) * z);
+  const [px0, py0] = toPic(p, p.x, p.y), [px1, py1] = toPic(p, p.x + p.w, p.y + p.h);
+  const c0 = Math.max(0, Math.floor(px0 / ax / T)), c1 = Math.min(q.nc - 1, Math.floor(px1 / ax / T));
+  const r0 = Math.max(0, Math.floor(py0 / ay / T)), r1 = Math.min(q.nr - 1, Math.floor(py1 / ay / T));
+  const cx = (c0 + c1) / 2, cy = (r0 + r1) / 2;
+  for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
+    if (!has(l, r, c)) continue;
+    const a0 = c * T * ax, b0 = r * T * ay, a1 = Math.min(q.w, (c + 1) * T) * ax, b1 = Math.min(q.h, (r + 1) * T) * ay;
+    const x = X(a0), y = Y(b0), w = X(a1) - x, h = Y(b1) - y;
+    const im = get(k, l, r, c);
+    if (im) { ctx.drawImage(im, x, y, w, h); continue; }
+    want.push([Math.hypot(c - cx, r - cy), url(k, l, r, c)]);
+    for (let m = l + 1; m < s.levels.length; m++) {      // a coarser tile until the sharp one arrives
+      const f = 2 ** (m - l), g = get(k, m, Math.floor(r / f), Math.floor(c / f)); if (!g) continue;
+      const Q = s.levels[m], bx = Q.w / s.w, by = Q.h / s.h, sx = a0 * bx - Math.floor(c / f) * T, sy = b0 * by - Math.floor(r / f) * T;
+      ctx.drawImage(g, sx, sy, Math.max(.01, Math.min(g.naturalWidth - sx, (a1 - a0) * bx)), Math.max(.01, Math.min(g.naturalHeight - sy, (b1 - b0) * by)), x, y, w, h); break;
+    }
+    if (l) {                                             // and any finer ones already here
+      const F = s.levels[l - 1], fx = s.w / F.w, fy = s.h / F.h;
+      for (let i = 0; i < 4; i++) {
+        const R = 2 * r + (i >> 1), C = 2 * c + (i & 1); if (R >= F.nr || C >= F.nc) continue;
+        const g = get(k, l - 1, R, C); if (!g) continue;
+        const u = X(C * T * fx), w0 = Y(R * T * fy); ctx.drawImage(g, u, w0, X(Math.min(F.w, (C + 1) * T) * fx) - u, Y(Math.min(F.h, (R + 1) * T) * fy) - w0);
+      }
+    }
+  }
+}
+const rgb = a => `rgb(${a.map(Math.round).join()})`, grey = g => rgb([g, g, g]);
+function drawPane(p, want) {
+  const z = v.z * dpr, ox = (p.x + p.w / 2) * dpr, oy = (p.y + p.h / 2) * dpr;
+  const L = Math.max(Math.round(p.x * dpr), Math.round(ox - v.x * z)), U = Math.max(Math.round(p.y * dpr), Math.round(oy - v.y * z));
+  const R = Math.min(Math.round((p.x + p.w) * dpr), Math.round(ox + (s.w - v.x) * z)), B = Math.min(Math.round((p.y + p.h) * dpr), Math.round(oy + (s.h - v.y) * z));
+  if (R <= L || B <= U) return;
+  const over = (op, colour) => { ctx.globalCompositeOperation = op; ctx.fillStyle = colour; ctx.fillRect(L, U, R - L, B - U); };
+  ctx.save(); ctx.beginPath(); ctx.rect(L, U, R - L, B - U); ctx.clip();
+  over('source-over', grey(FLOOR));
+  const single = held || p.k || (mode === 'one' ? 'a' : null);
+  if (single) {
+    drawPicture(single, p, want);
+    if (!p.k) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, 0, 0); ctx.clip(); drawPicture(single === 'a' ? 'b' : 'a', p, want); ctx.restore(); } // fetch the other so a flip is instant
+  } else {
+    const dx = Math.round(div * W * dpr);
+    for (const [k, a, b] of [['b', 0, dx], ['a', dx, W * dpr]]) { ctx.save(); ctx.beginPath(); ctx.rect(a, 0, b - a, H * dpr); ctx.clip(); drawPicture(k, p, want); ctx.restore(); }
+  }
+  over('lighten', grey(FLOOR)); over('difference', grey(FLOOR));                 // blank papyrus becomes 0
+  over('color-dodge', grey(255 * (1 - (TOP - FLOOR) / 255 / gain)));             // certain ink becomes 1
+  if (!light) { over('difference', '#fff'); over('multiply', rgb(PAPER.map((q, i) => q - INK[i]))); over('lighter', rgb(INK)); }
+  const m = s.maskImg;
+  if (m && m.ok) {                                                               // cut away what is not papyrus
+    const [x0, y0] = toPic(p, L / dpr, U / dpr), fx = m.naturalWidth / s.w, fy = m.naturalHeight / s.h;
+    ctx.globalCompositeOperation = 'destination-out';
+    const sx = Math.max(0, x0 * fx), sy = Math.max(0, y0 * fy);
+    ctx.drawImage(m, sx, sy, Math.min(m.naturalWidth - sx, (R - L) / z * fx), Math.min(m.naturalHeight - sy, (B - U) / z * fy), L, U, R - L, B - U);
+  }
+  ctx.restore();
+}
+function draw() {
+  ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'medium';
+  const want = [], P = panes(); for (const p of P) drawPane(p, want);
+  const seen = new Set(); queue = want.sort((a, b) => a[0] - b[0]).map(w => w[1]).filter(u => !cache.has(u) && !seen.has(u) && seen.add(u));
+  for (const k of 'ab') { const l = s.levels.length - 1, u = url(k, l, 0, 0); if (has(l, 0, 0) && !cache.has(u)) queue.unshift(u); }
+  pump(); overlay(P);
+}
+function overlay(P) {
+  const two = P.length > 1, one = held || (mode === 'one' ? 'a' : null);
+  $('divider').hidden = two || !!one; $('divider').style.left = div * W + 'px'; $('divider').setAttribute('aria-valuenow', Math.round(div * 100));
+  $('split').hidden = !two;
+  const tl = $('tagL'), tr = $('tagR'); tl.className = 'tag left'; tr.className = 'tag right'; tr.style.top = '';
+  if (one) { tag(one === 'b' ? tl : tr, one); tl.hidden = one !== 'b'; tr.hidden = one !== 'a'; }
+  else {
+    tag(tl, 'b'); tag(tr, 'a'); tl.hidden = tr.hidden = false;
+    if (two) {
+      const st = $('split').style, b = P[1], a = P[0];
+      if (b.y) { Object.assign(st, { left: 0, width: '100%', top: a.h + 'px', height: b.y - a.h + 'px' }); tr.style.top = b.y + 'px'; tr.className = 'tag left'; }
+      else { Object.assign(st, { top: 0, height: '100%', left: a.w + 'px', width: b.x - a.w + 'px' }); }
+    } else { tl.hidden = div * W < tl.offsetWidth * .8; tr.hidden = (1 - div) * W < tr.offsetWidth * .8; }
+  }
+  // scale bar
+  const mm = UM / 1000, max = Math.min(180, W * .3) / v.z * mm; let n = 10 ** Math.floor(Math.log10(max)); n = [5, 2, 1].map(q => q * n).find(q => q <= max);
+  $('scale').firstChild.style.width = n / mm * v.z + 'px'; $('scale').lastChild.textContent = n >= 1 ? `${n} mm` : `${+(n).toPrecision(1)} mm`;
+  // cursor, ghost cursor, mark
+  const g = $('ghost'); g.hidden = true; let txt = '';
+  if (hover) {
+    const p = paneAt(hover.x, hover.y), [x, y] = toPic(p, hover.x, hover.y);
+    if (x >= 0 && y >= 0 && x < s.w && y < s.h) {
+      txt = `x ${Math.floor(x)}  y ${Math.floor(y)}`;
+      if (two) { const o = P[p === P[0] ? 1 : 0], [a, b] = toScr(o, x, y); g.hidden = false; g.style.left = a + 'px'; g.style.top = b + 'px'; }
+    }
+  }
+  if (!txt) txt = `centre x ${Math.round(v.x)}  y ${Math.round(v.y)}`;
+  $('pos').textContent = txt;
+  const m = $('mark'); m.hidden = !mark;
+  if (mark) { const [a, b] = toScr(P[P.length - 1], ...mark); m.hidden = b < P[P.length - 1].y || a < P[P.length - 1].x; m.style.left = a + 'px'; m.style.top = b + 'px'; }
+  // the visible part, on the thumbnail
+  const i = s.box, p = P[0], q = t => Math.max(0, Math.min(100, t)) + '%', w = p.w / v.z, h = p.h / v.z;
+  i.style.left = q((v.x - w / 2) / s.w * 100); i.style.top = q((v.y - h / 2) / s.h * 100);
+  i.style.right = q(100 - (v.x + w / 2) / s.w * 100); i.style.bottom = q(100 - (v.y + h / 2) / s.h * 100);
+}
+
+// ---------- motion ----------
+let last = 0;
+function frame(t) {
+  const dt = Math.min(50, t - last || 16); last = t;
+  if (motion && motion.step(dt)) motion = null, dirty = true;
+  if (motion) dirty = true;
+  if (dirty && W) { dirty = false; clamp(); draw(); if (!motion) saveSoon(); }
+  requestAnimationFrame(frame);
+}
+function zoomAt(f, x = W / 2, y = H / 2) {
+  const p = paneAt(x, y); if (x === W / 2 && panes().length > 1) { x = p.x + p.w / 2; y = p.y + p.h / 2; }
+  const [ax, ay] = toPic(p, x, y), base = motion && motion.goal || v.z;
+  const goal = Math.min(MAXZ, Math.max(fitZ() * .7, base * f));
+  motion = { goal, step(dt) {
+    const e = calm.matches ? 1 : 1 - Math.exp(-dt / 55), done = Math.abs(Math.log(goal / v.z)) < .004 || e === 1;
+    v.z = done ? goal : v.z * (goal / v.z) ** e;
+    v.x = ax - (x - p.x - p.w / 2) / v.z; v.y = ay - (y - p.y - p.h / 2) / v.z; return done;
+  } };
+}
+function flyTo(x, y, z) {
+  const a = { ...v }; let t = 0;
+  if (calm.matches) { Object.assign(v, { x, y, z }); motion = null; dirty = true; return; }
+  // zoom out a little on long moves so the eye can follow
+  const far = Math.min(1.2, Math.hypot(x - a.x, y - a.y) * Math.min(a.z, z) / Math.max(W, 1) / 2.5);
+  motion = { step(dt) {
+    t = Math.min(1, t + dt / 650); const e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+    v.x = a.x + (x - a.x) * e; v.y = a.y + (y - a.y) * e; v.z = a.z * (z / a.z) ** e * Math.exp(-far * Math.sin(Math.PI * e)); return t === 1;
+  } };
+}
+function glide(vx, vy) {
+  if (calm.matches || Math.hypot(vx, vy) < .15) return;
+  motion = { step(dt) { v.x -= vx * dt / v.z; v.y -= vy * dt / v.z; const k = Math.exp(-dt / 160); vx *= k; vy *= k; return Math.hypot(vx, vy) < .02; } };
+}
+
+// ---------- surfaces and places ----------
+const strip = $('strip');
+S.forEach((q, i) => {
+  const b = el('button'), im = el('span', null, 'im'), pic = el('img'); b.type = 'button';
+  pic.src = `tiles/${q.id}/thumb.png`; pic.alt = ''; pic.loading = 'lazy'; im.style.width = Math.max(44, Math.round(58 * q.w / q.h)) + 'px'; pic.draggable = false;
+  q.box = el('i'); q.box.hidden = true; im.append(pic, q.box); b.append(im, el('span', q.short, 't')); b.title = q.title;
+  b.onclick = e => {
+    if (s === q && e.detail) { const r = im.getBoundingClientRect(); flyTo((e.clientX - r.left) / r.width * q.w, (e.clientY - r.top) / r.height * q.h, v.z); return; }
+    choosePlace(-1); show(q); home();
+  };
+  q.btn = b; strip.append(b);
+});
+function show(q) {
+  if (s === q) return;
+  if (s) { s.btn.removeAttribute('aria-current'); s.box.hidden = true; }
+  s = q; mark = null; motion = null; queue = []; dirty = true;
+  q.btn.setAttribute('aria-current', 'true'); q.box.hidden = false;
+  const r = q.btn.offsetLeft - strip.offsetLeft; strip.scrollTo({ left: r - (strip.clientWidth - q.btn.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
+  if (!q.maskImg) { const m = q.maskImg = new Image(); m.src = `tiles/${q.id}/mask.png`; m.decode().then(() => { m.ok = true; dirty = true; }, () => {}); }
+  $('sTitle').textContent = q.title; $('sNote').textContent = q.note || '';
+  const dl = $('sNumbers'); dl.replaceChildren();
+  const row = (a, b) => dl.append(el('dt', a), el('dd', b));
+  if (q.title !== q.id) row('Surface', q.id);
+  row('Picture', `${q.w} × ${q.h} px`); row('Papyrus', `${(q.w * UM / 1e4).toFixed(1)} × ${(q.h * UM / 1e4).toFixed(1)} cm`);
+  for (const [a, b] of q.numbers || []) row(a, b);
+  const f = $('sFiles'); f.replaceChildren();
+  if (q.before_url || q.after_url) f.append('Full pictures: ');
+  for (const [u, t] of [[q.before_url, 'before'], [q.after_url, 'after']]) if (u) { const a = el('a', t); a.href = u; a.setAttribute('download', ''); f.append(a); }
+}
+function home(fly) {
+  const z = fitZ(); if (fly) flyTo(s.w / 2, s.h / 2, z); else { Object.assign(v, { x: s.w / 2, y: s.h / 2, z }); motion = null; dirty = true; }
+}
+const places = (D.places || []).map(p => ({ ...p, q: S.find(q => q.id === p.surface) })).filter(p => p.q);
+$('placesBox').hidden = !places.length;
+places.forEach((p, i) => {
+  const li = el('li'), b = el('button', p.caption); b.type = 'button'; b.append(el('small', p.q.title));
+  b.onclick = () => goPlace(i); p.btn = b; li.append(b); $('places').append(li);
+});
+function choosePlace(i) { if (places[place]) places[place].btn.removeAttribute('aria-current'); place = i; if (places[i]) places[i].btn.setAttribute('aria-current', 'true'); }
+function goPlace(i, jump) {
+  const p = places[i]; choosePlace(i);
+  const z = p.zoom * Math.min(1, Math.max(.4, panes()[0].w / 900));   // same piece of papyrus on a small screen
+  if (s !== p.q) { show(p.q); jump = true; }
+  if (jump) { Object.assign(v, { x: p.x, y: p.y, z }); motion = null; dirty = true; } else flyTo(p.x, p.y, z);
+}
+function step(d) { const i = S.indexOf(s) + d; if (S[i]) { choosePlace(-1); show(S[i]); home(); } }
+
+// ---------- link ----------
+function link() {
+  let h = `#s=${encodeURIComponent(s.id)}&x=${Math.round(v.x)}&y=${Math.round(v.y)}&z=${+v.z.toPrecision(4)}&m=${mode}`;
+  if (mode === 'divider' && Math.abs(div - .5) > .004) h += `&d=${div.toFixed(3)}`;
+  if (light) h += '&light=1'; if (gain !== 1) h += `&g=${gain}`; if (mark) h += `&p=${mark.map(Math.round).join()}`;
+  return h;
+}
+let timer = 0, mine = '';
+function saveSoon() {
+  clearTimeout(timer); timer = setTimeout(() => { mine = link(); if (mine !== location.hash) try { history.replaceState(null, '', mine); } catch (e) { /* the copy button still works */ } }, 300);
+}
+function load() {
+  const h = new URLSearchParams(location.hash.slice(1)), q = S.find(k => k.id === h.get('s')); if (!q) return false;
+  const n = (k, d) => { const t = parseFloat(h.get(k)); return Number.isFinite(t) ? t : d; };
+  show(q); choosePlace(-1);
+  if (MODES.includes(h.get('m'))) mode = h.get('m');
+  div = Math.min(1, Math.max(0, n('d', .5))); light = h.get('light') === '1'; gain = Math.min(4, Math.max(1, n('g', 1)));
+  const p = (h.get('p') || '').split(',').map(Number); mark = p.length === 2 && p.every(Number.isFinite) ? p : null;
+  controls(); v.x = n('x', q.w / 2); v.y = n('y', q.h / 2); v.z = n('z', fitZ()); motion = null; dirty = true; return true;
+}
+addEventListener('hashchange', () => { if (location.hash !== mine) load(); });
+let sayT = 0; function say(t) { $('msg').textContent = t; clearTimeout(sayT); sayT = setTimeout(() => $('msg').textContent = '', 2600); }
+async function copy() {
+  const u = location.href.split('#')[0] + link(); let ok = false;
+  try { await navigator.clipboard.writeText(u); ok = true; } catch (e) {
+    const a = el('textarea', u); a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (e2) {} a.remove();
+  }
+  if (ok) say('Link copied'); else { history.replaceState(null, '', link()); say('Copy the link from the address bar'); }
+}
+
+// ---------- controls ----------
+function controls() {
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  $('light').checked = light; $('gain').value = gain; document.body.classList.toggle('light', light);
+  $('hold').hidden = mode !== 'one'; $('hold').textContent = held === 'b' ? 'Showing before' : 'Hold to see before'; dirty = true;
+}
+function setMode(m) { mode = m; controls(); }
+function hold(k) { if (held !== k) { held = k; controls(); } }
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+$('zin').onclick = () => zoomAt(1.6); $('zout').onclick = () => zoomAt(1 / 1.6); $('fit').onclick = () => home(true);
+$('light').onchange = e => { light = e.target.checked; controls(); };
+$('gain').oninput = e => { gain = +e.target.value; dirty = true; };
+$('copy').onclick = copy;
+{
+  const b = $('hold'); b.onpointerdown = e => { b.setPointerCapture(e.pointerId); hold('b'); e.stopPropagation(); };
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => hold(null); b.oncontextmenu = e => e.preventDefault();
+  b.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { hold('b'); e.preventDefault(); e.stopPropagation(); } }; b.onkeyup = () => hold(null);
+}
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input[type=range]')) return;
+  const onDivider = e.target === $('divider'), px = (e.shiftKey ? 400 : 90) / v.z, k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  const pan = (x, y) => { motion = null; v.x += x; v.y += y; dirty = true; }, d = t => { div = Math.min(1, Math.max(0, div + t)); dirty = true; };
+  const act = {
+    ArrowLeft: () => onDivider ? d(-.02) : pan(-px, 0), ArrowRight: () => onDivider ? d(.02) : pan(px, 0), ArrowUp: () => pan(0, -px), ArrowDown: () => pan(0, px),
+    '+': () => zoomAt(1.4), '=': () => zoomAt(1.4), '-': () => zoomAt(1 / 1.4), '0': () => home(true), a: () => hold('a'), b: () => hold('b'),
+    '1': () => setMode('divider'), '2': () => setMode('side'), '3': () => setMode('one'), ',': () => d(-.02), '.': () => d(.02),
+    n: () => places.length && goPlace((place + 1) % places.length), p: () => places.length && goPlace((Math.max(place, 0) + places.length - 1) % places.length),
+    '[': () => step(-1), ']': () => step(1), i: () => { light = !light; controls(); }, c: copy, Escape: () => { mark = null; dirty = true; },
+  }[k];
+  if (!act || (k.startsWith('Arrow') && e.target.closest('.side,.notes'))) return;
+  if (e.repeat && 'npic123'.includes(k)) return; act(); e.preventDefault();
+});
+addEventListener('keyup', e => { const k = e.key.toLowerCase(); if ((k === 'a' || k === 'b') && held === k) hold(null); });
+addEventListener('blur', () => hold(null));
+
+// ---------- pointer ----------
+const pts = new Map(); let trail = [], pinch = null, downAt = null, tap = 0;
+const at = e => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+stage.addEventListener('pointerdown', e => {
+  if (e.button || e.target.closest('#hold,#divider')) return;
+  const p = at(e); stage.setPointerCapture(e.pointerId); pts.set(e.pointerId, p); motion = null; trail = [{ ...p, t: e.timeStamp }]; downAt = p; stage.classList.add('drag');
+  if (pts.size === 2) { const [a, b] = [...pts.values()]; const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, q = paneAt(m.x, m.y); pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: v.z, q, pic: toPic(q, m.x, m.y) }; }
+});
+stage.addEventListener('pointermove', e => {
+  const p = at(e); hover = e.pointerType === 'touch' ? null : p; dirty = true;
+  const o = pts.get(e.pointerId); if (!o) return;
+  pts.set(e.pointerId, p);
+  if (pinch && pts.size >= 2) {
+    const [a, b] = [...pts.values()], q = pinch.q, x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+    v.z = Math.min(MAXZ, Math.max(fitZ() * .7, pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(20, pinch.d)));
+    v.x = pinch.pic[0] - (x - q.x - q.w / 2) / v.z; v.y = pinch.pic[1] - (y - q.y - q.h / 2) / v.z; trail = []; downAt = null;
+  } else {
+    v.x -= (p.x - o.x) / v.z; v.y -= (p.y - o.y) / v.z; trail.push({ ...p, t: e.timeStamp }); trail = trail.filter(q => e.timeStamp - q.t < 90);
+    if (downAt && Math.hypot(p.x - downAt.x, p.y - downAt.y) > 6) downAt = null;
+  }
+});
+function up(e) {
+  if (!pts.delete(e.pointerId)) return; pinch = null; if (pts.size) { trail = []; return; }
+  stage.classList.remove('drag');
+  if (downAt && e.type === 'pointerup') {
+    const p = at(e);
+    if (e.shiftKey) { mark = toPic(paneAt(p.x, p.y), p.x, p.y); dirty = true; tap = 0; }
+    else if (tap && e.timeStamp - tap < 320) { zoomAt(2, p.x, p.y); tap = 0; } else tap = e.timeStamp;
+  } else if (trail.length > 1 && e.timeStamp - trail[trail.length - 1].t < 50) { /* let go while moving */ const a = trail[0], b = trail[trail.length - 1], t = Math.max(1, e.timeStamp - a.t); glide((b.x - a.x) / t, (b.y - a.y) / t); }
+}
+stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+stage.addEventListener('touchmove', e => e.preventDefault(), { passive: false });   // or the browser may take it for a fling and swallow the next tap
+stage.addEventListener('pointerleave', () => { hover = null; dirty = true; });
+stage.addEventListener('wheel', e => {
+  e.preventDefault(); const u = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? 300 : 1, p = at(e);
+  if (!e.ctrlKey && (e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY))) { motion = null; v.x += (e.deltaX || e.deltaY) * u / v.z; dirty = true; return; }
+  zoomAt(Math.exp(-Math.max(-240, Math.min(240, e.deltaY * u)) * (e.ctrlKey ? .01 : .0022)), p.x, p.y);
+}, { passive: false });
+{
+  const d = $('divider'); let on = null;
+  d.addEventListener('pointerdown', e => { if (e.button) return; d.setPointerCapture(e.pointerId); on = at(e).x - div * W; e.stopPropagation(); });
+  d.addEventListener('pointermove', e => { if (on === null) return; div = Math.min(1, Math.max(0, (at(e).x - on) / W)); dirty = true; });
+  d.addEventListener('pointerup', () => on = null); d.addEventListener('pointercancel', () => on = null);
+}
+
+// ---------- start ----------
+function size() {
+  const r = stage.getBoundingClientRect(); dpr = Math.min(3, window.devicePixelRatio || 1); W = Math.round(r.width); H = Math.round(r.height);
+  canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); dirty = true;
+  if (canvas.width && s) { dirty = false; clamp(); draw(); }
+}
+size(); new ResizeObserver(size).observe(stage);
+if (!load()) { if (places.length) goPlace(Math.min(D.start || 0, places.length - 1), true); else { show(S[0]); home(); } }
+controls(); requestAnimationFrame(frame);
+window.viewer = { get state() { return { surface: s.id, ...v, mode, div, held, light, gain, mark, still: !motion && !dirty && !loading && !queue.length, failed }; } };
+})();
+</script>
+</body>
+</html>
