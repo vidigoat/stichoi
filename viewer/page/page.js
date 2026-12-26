@@ -248,7 +248,7 @@ const places = (D.places || []).map(p => ({ ...p, q: S.find(q => q.id === p.surf
 $('placesBox').hidden = !places.length;
 places.forEach((p, i) => {
   const li = el('li'), b = el('button', p.caption); b.type = 'button'; b.append(el('small', p.q.title));
-  b.onclick = () => goPlace(i); p.btn = b; li.append(b); $('places').append(li);
+  b.onclick = () => { goPlace(i); const t = $('stage').getBoundingClientRect(); if (t.top < 0 || t.top > innerHeight / 2) $('stage').scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' }); }; p.btn = b; li.append(b); $('places').append(li);
 });
 function choosePlace(i) { if (places[place]) places[place].btn.removeAttribute('aria-current'); place = i; if (places[i]) places[i].btn.setAttribute('aria-current', 'true'); }
 function goPlace(i, jump) {
