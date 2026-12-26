@@ -45,7 +45,7 @@ Our pictures are greyer than the organisers', because three views agree less oft
 Python 3.12 or newer. No graphics card needed.
 
 ```
-git clone https://github.com/vidigoat/stichoi
+git clone --single-branch https://github.com/vidigoat/stichoi     # without the pictures and the page, which are 900 MB more
 cd stichoi
 pip install torch --index-url https://download.pytorch.org/whl/cpu     # saves 4 GB of graphics card files
 pip install .
