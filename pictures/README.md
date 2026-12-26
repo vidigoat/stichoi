@@ -67,7 +67,7 @@ The plain average of three pictures of the same 2.4 µm scan (volume 20260411134
 
 
 - **Where nothing was tested.** Windings 95 to 112 and 124 to 129 hold none of our test places. Neither of our models was taught there.
-- **Where a model was taught.** On most surfaces of windings 46 to 94 and 113 to 123, one of the two models was taught on a window of the same windings, and on the surfaces with columns -6, -7, -8 and -12 both were (`index.csv`). There the pictures may look better than they are elsewhere. For the tests we used only models that had not been taught at the place.
+- **Where a model was taught.** On all surfaces of windings 46 to 94 and 113 to 123, one of the two models was taught on a window of the same windings, and on the surfaces with columns -6, -7, -8 and -12 both were (`index.csv`). There the pictures may look better than they are elsewhere. For the tests we used only models that had not been taught at the place.
 - **New strokes are hints.** Compare with the organisers' picture before you rely on a stroke that only ours shows. No papyrologist has checked these pictures.
 - **Grey haze on blank papyrus.** Our pictures show more faint grey than the organisers' in some blank areas, for example after the last column of windings 10 to 27 (x 18,000 to 21,000). Faint marks there are not writing.
 - **Faint seams.** Our models worked in tiles of 960 pixels. A thin straight line at a multiple of 960 pixels is not ink.
