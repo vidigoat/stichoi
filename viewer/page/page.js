@@ -376,7 +376,7 @@ function size() {
   if (canvas.width && s) { dirty = false; clamp(); draw(); }
 }
 size(); new ResizeObserver(size).observe(stage);
-if (!load()) { if (places.length) goPlace(0, true); else { show(S[0]); home(); } }
+if (!load()) { if (places.length) goPlace(Math.min(D.start || 0, places.length - 1), true); else { show(S[0]); home(); } }
 controls(); requestAnimationFrame(frame);
 window.viewer = { get state() { return { surface: s.id, ...v, mode, div, held, light, gain, mark, still: !motion && !dirty && !loading && !queue.length, failed }; } };
 })();

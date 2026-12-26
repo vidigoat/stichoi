@@ -42,6 +42,7 @@ const near = (a, b, t) => Math.abs(a - b) <= t;
   check((await st(p)).failed === 0, 'opens over http, all tiles load');
   const box = await p.locator('#stage').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2;
 
+  await p.click('[data-mode=divider]'); await still(p);
   const A = await st(p);
   await p.mouse.move(cx, cy + 90); await p.mouse.down(); await p.mouse.move(cx - 250, cy + 90, { steps: 6 }); await p.mouse.up(); await still(p);
   check(near((await st(p)).div, .5 - 250 / box.width, .004), 'divider follows the pointer');

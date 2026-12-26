@@ -197,7 +197,7 @@ def main():
         if q['surface'] not in names:
             print(f"  note: the place \"{q['caption']}\" is on {q['surface']}, which is not in this build; left out")
     data = {k: site.get(k, '') for k in ('title', 'what', 'measured', 'caveat', 'licence')}
-    data.update(links=site.get('links') or [], places=[q for q in site.get('places') or [] if q['surface'] in names],
+    data.update(start=site.get('start', 0), links=site.get('links') or [], places=[q for q in site.get('places') or [] if q['surface'] in names],
                 before_name=site.get('before_name', ''), after_name=site.get('after_name', ''),
                 um_per_px=site.get('um_per_px', 19.2), tile=o.tile, ext=o.format, surfaces=surfaces)
     for k in ('title', 'licence'):

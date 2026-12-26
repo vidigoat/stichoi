@@ -37,7 +37,7 @@ and in links are always pixels of the full picture, whatever `--scale` is.
 - `surfaces`: per surface, any of `title`, `short` (thumbnail label), `note`, `order`, `before_url`, `after_url`, and
   `numbers`, an object of label and value shown as given.
 - `places`: the list of places to look at: `surface`, `x`, `y`, `zoom` (screen pixels per picture pixel), `caption`.
-  The page opens on the first one. To find the values, go to the place and read them from the address.
+  The page opens on the first one, or on number `start` (from 0). To find the values, go to the place and read them from the address.
 
 Per-surface numbers can also come from a table: `--numbers table.csv`, with a `surface` column. `title`, `note`, `order`,
 `before_url` and `after_url` are understood; every other column is shown as a number under its heading.

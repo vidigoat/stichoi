@@ -43,7 +43,7 @@ EpiDoc files (`.xml`) of an edition by columns and lines, such as `examples/PHer
 | `*-draft.jpg` | the picture with the letters under their ink, dark green from 0.5 on, light green from 0.4 on |
 | `*-draft.csv` | every letter: `stretch`, `row`, `place`, the likeliest `letter`, its `probability`, `shown`, `x`, `y`, and with `--mesh` the voxel on the scan |
 
-The `probability` is cautious: on columns not used for teaching or tuning, about 84% of the letters at 0.4 or more were right, and about 90% of those at 0.5 or more.
+The `probability` is cautious: on columns not used for teaching or tuning, about 84% of the letters at 0.4 or more were right, and about 88% of those at 0.5 or more.
 
 ## Shapes
 

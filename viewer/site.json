@@ -1,7 +1,7 @@
 {
  "title": "PHerc. Paris. 4: clearer ink",
  "what": "The Herculaneum scroll PHerc. Paris. 4, unrolled from X-ray scans by the Vesuvius Challenge in 2026: 28 surfaces, windings 10 to 129. Each is shown twice: the organisers' public ink picture, and ours.",
- "measured": "On nine published columns of these surfaces a letter reader gets 59% of the letters right in our pictures, 50% in the organisers'. Deep inside, 36% of the letters are confirmed by a second, finer scan, against 28%. On human ink labels false ink falls from 7.9% to 5.2%.",
+ "measured": "On eight published columns of these pictures a letter reader gets 67% of the letters right in ours, 57% in the organisers'. Deep inside, 35.6% of the letters are confirmed by a second, finer scan, against 28.5%. On human ink labels the share of blank papyrus marked as ink falls from 7.9% to 5.2%.",
  "caveat": "The gain varies by place. Some letters gain, some stay the same, and some get worse. The pictures show where models see ink; they are not photographs. No new text is claimed.",
  "before_name": "organisers' public picture",
  "after_name": "ours",
@@ -17,23 +17,403 @@
   }
  ],
  "um_per_px": 19.2,
+ "start": 2,
  "before_url": "",
  "after_url": "",
- "surfaces": {},
+ "surfaces": {
+  "20260701183124-w010-027": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183124-w010-027/ink-detection/downsampled/PHercParis4-20260701183124-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183124-w010-027.jpg",
+   "numbers": {
+    "Papyrus area": "650 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183125-w028-037": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183125-w028-037/ink-detection/downsampled/PHercParis4-20260701183125-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183125-w028-037.jpg",
+   "numbers": {
+    "Papyrus area": "676 cm²",
+    "Our models taught here": "both"
+   }
+  },
+  "20260701183126-w038-045": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183126-w038-045/ink-detection/downsampled/PHercParis4-20260701183126-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183126-w038-045.jpg",
+   "numbers": {
+    "Papyrus area": "713 cm²",
+    "Our models taught here": "both"
+   }
+  },
+  "20260701183127-w046-052": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183127-w046-052/ink-detection/downsampled/PHercParis4-20260701183127-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183127-w046-052.jpg",
+   "numbers": {
+    "Papyrus area": "754 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183128-w053-058": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183128-w053-058/ink-detection/downsampled/PHercParis4-20260701183128-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183128-w053-058.jpg",
+   "numbers": {
+    "Papyrus area": "719 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183129-w059-063": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183129-w059-063/ink-detection/downsampled/PHercParis4-20260701183129-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183129-w059-063.jpg",
+   "numbers": {
+    "Papyrus area": "682 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183130-w064-068": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183130-w064-068/ink-detection/downsampled/PHercParis4-20260701183130-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183130-w064-068.jpg",
+   "numbers": {
+    "Papyrus area": "741 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183131-w069-072": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183131-w069-072/ink-detection/downsampled/PHercParis4-20260701183131-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183131-w069-072.jpg",
+   "numbers": {
+    "Papyrus area": "633 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183132-w073-076": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183132-w073-076/ink-detection/downsampled/PHercParis4-20260701183132-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183132-w073-076.jpg",
+   "numbers": {
+    "Papyrus area": "666 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183133-w077-080": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183133-w077-080/ink-detection/downsampled/PHercParis4-20260701183133-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183133-w077-080.jpg",
+   "numbers": {
+    "Papyrus area": "704 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183134-w081-084": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183134-w081-084/ink-detection/downsampled/PHercParis4-20260701183134-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183134-w081-084.jpg",
+   "numbers": {
+    "Papyrus area": "743 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183135-w085-088": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183135-w085-088/ink-detection/downsampled/PHercParis4-20260701183135-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183135-w085-088.jpg",
+   "numbers": {
+    "Papyrus area": "776 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183136-w089-091": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183136-w089-091/ink-detection/downsampled/PHercParis4-20260701183136-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183136-w089-091.jpg",
+   "numbers": {
+    "Papyrus area": "606 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183137-w092-094": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183137-w092-094/ink-detection/downsampled/PHercParis4-20260701183137-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183137-w092-094.jpg",
+   "numbers": {
+    "Papyrus area": "622 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183138-w095-097": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183138-w095-097/ink-detection/downsampled/PHercParis4-20260701183138-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183138-w095-097.jpg",
+   "numbers": {
+    "Papyrus area": "631 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183139-w098-100": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183139-w098-100/ink-detection/downsampled/PHercParis4-20260701183139-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183139-w098-100.jpg",
+   "numbers": {
+    "Papyrus area": "626 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183140-w101-103": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183140-w101-103/ink-detection/downsampled/PHercParis4-20260701183140-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183140-w101-103.jpg",
+   "numbers": {
+    "Papyrus area": "617 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183141-w104-106": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183141-w104-106/ink-detection/downsampled/PHercParis4-20260701183141-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183141-w104-106.jpg",
+   "numbers": {
+    "Papyrus area": "616 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183142-w107-109": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183142-w107-109/ink-detection/downsampled/PHercParis4-20260701183142-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183142-w107-109.jpg",
+   "numbers": {
+    "Papyrus area": "623 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183143-w110-112": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183143-w110-112/ink-detection/downsampled/PHercParis4-20260701183143-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183143-w110-112.jpg",
+   "numbers": {
+    "Papyrus area": "629 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183144-w113-115": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183144-w113-115/ink-detection/downsampled/PHercParis4-20260701183144-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183144-w113-115.jpg",
+   "numbers": {
+    "Papyrus area": "635 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183145-w116-117": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183145-w116-117/ink-detection/downsampled/PHercParis4-20260701183145-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183145-w116-117.jpg",
+   "numbers": {
+    "Papyrus area": "432 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183146-w118-119": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183146-w118-119/ink-detection/downsampled/PHercParis4-20260701183146-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183146-w118-119.jpg",
+   "numbers": {
+    "Papyrus area": "434 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183147-w120-121": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183147-w120-121/ink-detection/downsampled/PHercParis4-20260701183147-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183147-w120-121.jpg",
+   "numbers": {
+    "Papyrus area": "435 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183148-w122-123": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183148-w122-123/ink-detection/downsampled/PHercParis4-20260701183148-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183148-w122-123.jpg",
+   "numbers": {
+    "Papyrus area": "428 cm²",
+    "Our models taught here": "one of two"
+   }
+  },
+  "20260701183149-w124-125": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183149-w124-125/ink-detection/downsampled/PHercParis4-20260701183149-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183149-w124-125.jpg",
+   "numbers": {
+    "Papyrus area": "423 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183150-w126-127": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183150-w126-127/ink-detection/downsampled/PHercParis4-20260701183150-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183150-w126-127.jpg",
+   "numbers": {
+    "Papyrus area": "429 cm²",
+    "Our models taught here": "no"
+   }
+  },
+  "20260701183151-w128-129": {
+   "before_url": "https://vesuvius-challenge-open-data.s3.amazonaws.com/PHercParis4/segments/20260701183151-w128-129/ink-detection/downsampled/PHercParis4-20260701183151-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128-ds8.jpg",
+   "after_url": "https://github.com/vidigoat/stichoi/raw/pictures/20260701183151-w128-129.jpg",
+   "numbers": {
+    "Papyrus area": "400 cm²",
+    "Our models taught here": "no"
+   }
+  }
+ },
  "places": [
   {
-   "surface": "20231016151002",
-   "x": 3600,
-   "y": 1250,
-   "zoom": 0.33,
-   "caption": "Column -1: 41 letters read before, 54 after (of 73)"
+   "surface": "20260701183124-w010-027",
+   "x": 12855,
+   "y": 1065,
+   "zoom": 0.35,
+   "caption": "Column -1: 60% of letters right before, 67% now (better)"
   },
   {
-   "surface": "20231016151002",
-   "x": 5600,
-   "y": 1500,
-   "zoom": 0.6,
-   "caption": "Blank margin: specks fade"
+   "surface": "20260701183124-w010-027",
+   "x": 8747,
+   "y": 3170,
+   "zoom": 0.35,
+   "caption": "Column -2: 68% of letters right before, 73% now (better)"
+  },
+  {
+   "surface": "20260701183124-w010-027",
+   "x": 5031,
+   "y": 2215,
+   "zoom": 0.35,
+   "caption": "Column -3: 49% of letters right before, 63% now (better)"
+  },
+  {
+   "surface": "20260701183125-w028-037",
+   "x": 18328,
+   "y": 2821,
+   "zoom": 0.35,
+   "caption": "Column -5: 56% of letters right before, 65% now (better)"
+  },
+  {
+   "surface": "20260701183126-w038-045",
+   "x": 20800,
+   "y": 2600,
+   "zoom": 0.35,
+   "caption": "Column -10: 51% of letters right before, 67% now (better)"
+  },
+  {
+   "surface": "20260701183126-w038-045",
+   "x": 16816,
+   "y": 3347,
+   "zoom": 0.35,
+   "caption": "Column -11: 56% of letters right before, 62% now (better)"
+  },
+  {
+   "surface": "20260701183126-w038-045",
+   "x": 9283,
+   "y": 1810,
+   "zoom": 0.35,
+   "caption": "Column -13: 58% of letters right before, 65% now (better)"
+  },
+  {
+   "surface": "20260701183126-w038-045",
+   "x": 5339,
+   "y": 1847,
+   "zoom": 0.35,
+   "caption": "Column -14: 63% of letters right before, 72% now (better)"
+  },
+  {
+   "surface": "20260701183127-w046-052",
+   "x": 15881,
+   "y": 3753,
+   "zoom": 0.5,
+   "caption": "Deep, 34% of letters confirmed before, 30% now (worse)"
+  },
+  {
+   "surface": "20260701183128-w053-058",
+   "x": 9938,
+   "y": 3631,
+   "zoom": 0.5,
+   "caption": "Deep, 39% of letters confirmed before, 52% now (better)"
+  },
+  {
+   "surface": "20260701183129-w059-063",
+   "x": 15390,
+   "y": 3646,
+   "zoom": 0.5,
+   "caption": "Deep, 36% of letters confirmed before, 43% now (better)"
+  },
+  {
+   "surface": "20260701183130-w064-068",
+   "x": 11606,
+   "y": 3591,
+   "zoom": 0.5,
+   "caption": "Deep, 38% of letters confirmed before, 41% now (better)"
+  },
+  {
+   "surface": "20260701183131-w069-072",
+   "x": 12638,
+   "y": 3590,
+   "zoom": 0.5,
+   "caption": "Deep, 13% of letters confirmed before, 29% now (better)"
+  },
+  {
+   "surface": "20260701183132-w073-076",
+   "x": 2721,
+   "y": 4473,
+   "zoom": 0.5,
+   "caption": "Deep, 19% of letters confirmed before, 24% now (better)"
+  },
+  {
+   "surface": "20260701183133-w077-080",
+   "x": 2870,
+   "y": 4214,
+   "zoom": 0.5,
+   "caption": "Deep, 20% of letters confirmed before, 25% now (better)"
+  },
+  {
+   "surface": "20260701183134-w081-084",
+   "x": 20380,
+   "y": 4167,
+   "zoom": 0.5,
+   "caption": "Deep, 14% of letters confirmed before, 34% now (better)"
+  },
+  {
+   "surface": "20260701183135-w085-088",
+   "x": 15974,
+   "y": 4143,
+   "zoom": 0.5,
+   "caption": "Deep, 19% of letters confirmed before, 26% now (better)"
+  },
+  {
+   "surface": "20260701183136-w089-091",
+   "x": 9503,
+   "y": 3875,
+   "zoom": 0.5,
+   "caption": "Deep, 44% of letters confirmed before, 49% now (better)"
+  },
+  {
+   "surface": "20260701183137-w092-094",
+   "x": 17230,
+   "y": 3843,
+   "zoom": 0.5,
+   "caption": "Deep, 17% of letters confirmed before, 11% now (worse)"
+  },
+  {
+   "surface": "20260701183144-w113-115",
+   "x": 2924,
+   "y": 3928,
+   "zoom": 0.5,
+   "caption": "Deep, 16% of letters confirmed before, 31% now (better)"
+  },
+  {
+   "surface": "20260701183145-w116-117",
+   "x": 4294,
+   "y": 3912,
+   "zoom": 0.5,
+   "caption": "Deep, 28% of letters confirmed before, 38% now (better)"
+  },
+  {
+   "surface": "20260701183146-w118-119",
+   "x": 4429,
+   "y": 3919,
+   "zoom": 0.5,
+   "caption": "Deep, 19% of letters confirmed before, 42% now (better)"
+  },
+  {
+   "surface": "20260701183147-w120-121",
+   "x": 3760,
+   "y": 4056,
+   "zoom": 0.5,
+   "caption": "Deep, 34% of letters confirmed before, 33% now (worse)"
+  },
+  {
+   "surface": "20260701183148-w122-123",
+   "x": 12740,
+   "y": 4129,
+   "zoom": 0.5,
+   "caption": "Deep, 41% of letters confirmed before, 51% now (better)"
   }
  ]
 }
