@@ -3,7 +3,7 @@
 | File | Taught on | Licence |
 |---|---|---|
 | `reader.pt` | free fonts and drawn letters, then columns 13 to 20 of PHerc. 1667 and columns -6, -7, -8 and -12 of PHerc. Paris. 4 | MIT; learned from data under CC BY-NC 4.0 |
-| `ink-paris4.pt` | the ink models of `stichoi sharpen` and of the pictures of the whole unrolling, D and E: the organisers' 1.129 µm ink picture in eight windows each of the 2026 unrolling (D: windings 69 to 84 and 116 to 123; E: 46 to 68, 85 to 94, 113 to 115), and their pictures of columns -6, -7, -8, -12. E also saw part of column -15 | MIT; learned from data under CC BY-NC 4.0 |
+| `ink-paris4.pt` | the ink models of `stichoi sharpen` and of the pictures of the whole unrolling, D and E: the organisers' 1.129 µm ink picture in eight windows each of the 2026 unrolling (D: windings 69 to 84 and 116 to 123; E: 46 to 68, 85 to 94, 113 to 115), and their pictures of columns -6, -7, -8, -12. Both start from a small model taught on these four columns only; the taught areas touch the edge letters of -5, -9, -11 and -13. E also saw part of column -15 | MIT; learned from data under CC BY-NC 4.0 |
 | `ink-columns.pt` | three older models, A, B and C, used for the tests of `read`: the organisers' ink pictures of PHerc. Paris. 4. All three saw columns -6, -7, -8, -12; A also -3, -4, -5, -10, -14, -15; B also -2, -10, -13, -14, -15; C also -2, -3, -4, -5, -13. None saw -1, -9, -11 | MIT; learned from data under CC BY-NC 4.0 |
 | `fonts.pt` | free fonts and drawn letters only | MIT |
 
